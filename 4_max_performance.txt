@@ -1,0 +1,30 @@
+Due concetti chiave per spingere al massimo le performance e l'efficienza
+dei modelli di intelligenza artificiale sui Mac con chip Apple Silicon (come l'M4)
+----------------------------------------------------------------------------------
+
+1. Come applicare la quantizzazione a 4-bit (INT4) con MLX
+- Cosa significa:
+La quantizzazione è il processo di "compressione" dei pesi di un modello di intelligenza artificiale.
+Di solito, i modelli sono salvati in virgola mobile a 16-bit (FP16) o 32-bit (FP32).
+Riducendo la precisione numerica a 4-bit (INT4),
+ogni parametro del modello occupa un quarto dello spazio di memoria originale.
+
+- Perché è importante su Apple Silicon:
+Riduce drasticamente l'occupazione della memoria unificata
+(permettendo di far girare in locale modelli linguistici enormi, come LLM da 70 miliardi di parametri, su Mac consumer)
+e accelera l'inferenza sfruttando le unità di calcolo vettoriale dell'hardware Apple
+senza perdere quasi nulla in termini di accuratezza.
+
+
+2. Come strutturare un DataLoader personalizzato ed efficiente per il training con MLX
+- Cosa significa:
+Nel machine learning, il DataLoader è il componente software responsabile di caricare i dati
+(immagini, testi, file audio) dalla memoria di archiviazione (SSD),
+preprocessarli (es. normalizzazione, tokenizzazione) e raggrupparli in batch
+da dare in pasto alla rete neurale.
+
+- Perché è importante su Apple Silicon:
+Poiché l'architettura MLX sfrutta la memoria unificata e la lazy evaluation (valutazione ritardata),
+un DataLoader scritto su misura evita i "colli di bottiglia" tra CPU e memoria,
+facendo in modo che la GPU o i core di calcolo non rimangano mai inattivi in attesa dei dati successivi,
+massimizzando l'efficienza del training.

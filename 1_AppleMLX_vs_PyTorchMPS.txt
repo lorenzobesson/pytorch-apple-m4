@@ -1,0 +1,53 @@
+Ottimizzazione avanzata e sull'ecosistema di calcolo su Apple Silicon (M4).
+===========================================================================
+
+1. Come implementare il Training in Mixed Precision (FP16/BF16) con PyTorch su MPS
+-----------------------------------------------------------------------------------
+
+L'utilizzo della precisione mista (Mixed Precision) consente di eseguire i calcoli
+con formati a virgola mobile ridotta (principalmente Float16 o Bfloat16)
+sfruttando le unità vettoriali e i core dedicati,
+riducendo drasticamente il consumo di memoria unificata e accelerando il training.
+
+In PyTorch, su dispositivi compatibili come MPS, si utilizza il contesto torch.autocast
+
+
+2. Come Apple MLX gestisce la memoria unificata rispetto a PyTorch MPS
+----------------------------------------------------------------------
+
+MLX è il framework open-source sviluppato da Apple specificamente per i chip Apple Silicon,
+e adotta un approccio radicalmente diverso e nativo rispetto a PyTorch
+(che nasce originariamente per CUDA e si adatta a Metal tramite il layer MPS).
+
+1. Architettura Zero-Copy (Memoria Unificata Nativa):
+In PyTorch MPS, sebbene la RAM sia condivisa, i tensori richiedono spesso
+allocazioni distinte o conversioni quando passano tra i vari contesti operativi.
+In MLX, la memoria è completamente unificata:
+CPU e GPU condividono lo stesso spazio di indirizzamento fisico senza alcuna copia ridondante dei dati.
+
+2. Lazy Evaluation (Valutazione Ritardata):
+MLX non esegue i calcoli nel momento esatto in cui scrivi l'istruzione nel codice,
+ma costruisce un grafo computazionale dinamico che viene valutato ed eseguito
+solo quando richiesto esplicitamente (tramite la funzione "mx.eval()"
+o quando il risultato diventa indispensabile).
+Questo permette al compilatore interno di fondere i layer (kernel fusion)
+e ottimizzare l'accesso ai bus di memoria in tempo reale.
+
+3. Efficienza con i Large Language Models (LLM):
+Grazie a questa gestione, framework basati su MLX come "mlx-lm" riescono a eseguire
+l'inferenza e il fine-tuning di modelli enormi (es. Llama 3 o mistral) in locale
+occupando pochissimo overhead di sistema rispetto alle controparti tradizionali.
+
+
+3. Come ottimizzare l'uso della memoria unificata tramite l'architettura nativa di Apple MLX
+--------------------------------------------------------------------------------------------
+
+Se desideri sfruttare al massimo l'architettura MLX per la gestione dei dati e dei modelli
+sul tuo chip M4, ecco una guida pratica su come strutturare il codice
+per evitare colli di bottiglia nella memoria unificata
+
+Suggerimento di ottimizzazione:
+Quando lavori con MLX su sequenze o grandi dataset,
+sfrutta sempre i generatori di iterazione e chiama "mx.eval()"
+solo alla fine dei blocchi logici principali o dei batch di aggiornamento
+per consentire al motore di ottimizzare la fusione dei kernel hardware.
