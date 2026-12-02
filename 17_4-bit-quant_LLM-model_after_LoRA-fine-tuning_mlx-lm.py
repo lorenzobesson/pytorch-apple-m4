@@ -1,4 +1,4 @@
-'''
+"""
 Come quantizzare e salvare in formato 4-bit un modello LLM dopo il fine-tuning LoRA con mlx-lm
 ----------------------------------------------------------------------------------------------
 
@@ -19,4 +19,4 @@ Cosa avviene:
 - Il comando rilegge il modello unificato
 - applica la quantizzazione per blocchi (group-size 64) sui layer lineari
 - salva i pesi compressi in formato safetensors, pronti per l'inferenza ultra-efficiente.
-'''
+"""

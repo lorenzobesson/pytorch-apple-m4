@@ -1,4 +1,4 @@
-'''
+"""
 Come configurare la KV Cache in mlx-lm per ridurre l'impatto sulla memoria unificata durante lunghe sessioni di chat
 ====================================================================================================================
 Durante lunghe sessioni di chat con un Large Language Model (LLM),
@@ -55,19 +55,21 @@ passando le opzioni al caricamento o alla funzione di generazione.
 
 Ecco un esempio di come inizializzare una sessione di chat
 controllando i parametri di cache e contesto:
-'''
+"""
 
 print()
 
-from mlx_lm import load, generate
-from mlx_lm.sample_utils import make_sampler
+from mlx_lm import generate, load
 
 # 1. Caricamento del modello e del tokenizer
 model, tokenizer = load("mlx-community/Llama-3.1-8B-Instruct-4bit")
 
 # 2. Definizione della conversazione con storico esteso
 messages = [
-    {"role": "system", "content": "Sei un assistente tecnico esperto in Apple Silicon."},
+    {
+        "role": "system",
+        "content": "Sei un assistente tecnico esperto in Apple Silicon.",
+    },
     {"role": "user", "content": "Spiega i dettagli della memoria unificata."},
     # ... supponiamo di avere una lunga cronologia di messaggi qui ...
 ]
@@ -78,21 +80,15 @@ prompt = tokenizer.apply_chat_template(
 )
 
 # 3. Generazione con gestione ottimizzata
-# Durante l'inferenza multi-turno, mlx-lm riutilizza automaticamente la KV cache 
+# Durante l'inferenza multi-turno, mlx-lm riutilizza automaticamente la KV cache
 # per i token già elaborati nei turni precedenti (Prefill Caching).
-response = generate(
-    model,
-    tokenizer,
-    prompt=prompt,
-    max_tokens=300,
-    verbose=True
-)
+response = generate(model, tokenizer, prompt=prompt, max_tokens=300, verbose=True)
 
 
 print()
 
 
-'''
+"""
 4. Best Practice per Gestire la Memoria su 16GB di RAM
 ------------------------------------------------------
 Svuotare periodicamente la cache di sistema:
@@ -107,4 +103,4 @@ Impostare finestre di contesto ragionevoli:
 Per i modelli da 8B su 16GB di RAM,
 mantenere una finestra di contesto attiva tra i 4.000 e gli 8.000 token
 garantisce un margine di sicurezza ottimale contro il paging su SSD.
-'''
+"""

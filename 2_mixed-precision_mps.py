@@ -1,4 +1,4 @@
-'''
+"""
 Ottimizzazione avanzata e sull'ecosistema di calcolo su Apple Silicon (M4).
 ===========================================================================
 Come implementare il Training in Mixed Precision (FP16/BF16) con PyTorch su MPS
@@ -9,22 +9,20 @@ sfruttando le unità vettoriali e i core dedicati,
 riducendo drasticamente il consumo di memoria unificata e accelerando il training.
 
 In PyTorch, su dispositivi compatibili come MPS, si utilizza il contesto torch.autocast
-'''
+"""
+
 print()
 
 import torch
-import torch.nn as nn
-import torch.optim as optim
+from torch import nn, optim
 
 # Configurazione dispositivo
 device = torch.device("mps")
 
 # Modello e ottimizzatore di esempio
-model = nn.Sequential(
-    nn.Linear(2048, 4096),
-    nn.GELU(),
-    nn.Linear(4096, 1000)
-).to(device)
+model = nn.Sequential(nn.Linear(2048, 4096), nn.GELU(), nn.Linear(4096, 1000)).to(
+    device
+)
 
 optimizer = optim.Adam(model.parameters(), lr=1e-3)
 criterion = nn.CrossEntropyLoss()

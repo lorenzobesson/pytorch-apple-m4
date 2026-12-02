@@ -1,4 +1,4 @@
-'''
+"""
 Come configurare e avviare il fine-tuning (LoRA) di un LLM in locale con mlx-lm
 -------------------------------------------------------------------------------
 
@@ -14,9 +14,9 @@ Grazie alla memoria unificata e all'efficienza di mlx-lm,
 Esempio di comando/configurazione:
 Di solito mlx-lm mette a disposizione uno script nativo richiamabile via terminale (o script Python)
 per avviare l'addestramento fornendo un dataset in formato JSONL:
-'''
+"""
 
-'''
+"""
 Bash
 # Esempio di comando per avviare il fine-tuning LoRA tramite mlx-lm
 mlx_lm.lora \
@@ -26,4 +26,4 @@ mlx_lm.lora \
   --batch-size 4 \
   --iters 600 \
   --save-path ./adapters_output
-'''
+"""

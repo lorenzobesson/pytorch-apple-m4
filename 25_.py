@@ -1,11 +1,11 @@
-'''
+"""
 Esempio di script di rete neurale Python per data analytics,
 utilizzando la libreria Keras e il framework TensorFlow.
 Questo script è stato scritto per essere utilizzato come punto di partenza
 e può essere personalizzato in base alle tue esigenze.
-'''
+"""
 
-'''
+"""
 # Importa le librerie necessarie
 import numpy as np
 from sklearn.model_selection import train_test_split
@@ -57,16 +57,16 @@ print("Perdone dei test:", model.evaluate(X_test, y_test))
 predictions = model.predict(X_test)
 
 # Stampa i primi 10 punti di predizione
-'''
+"""
 
 
-'''
+"""
 Prompt: 2273 tokens, 202.674 tokens-per-sec
 Generation: 512 tokens, 20.536 tokens-per-sec
 Peak memory: 2.645 GB
-'''
+"""
 
-'''
+"""
 📊 [Memoria Metal] Attiva: 1723.72 MB | Picco: 2522.10 MB
 ------------------------------------------------------------
 
@@ -98,9 +98,9 @@ Peak memory: 2.692 GB
 
 📊 [Memoria Metal] Attiva: 1723.72 MB | Picco: 2567.14 MB
 ------------------------------------------------------------
-'''
+"""
 
-'''
+"""
 👤 Tu: ora riesci a farmi una guida con tutte queste informazioni che ci siamo detti?
 
 🤖 Assistente: ==========
@@ -153,28 +153,28 @@ Peak memory: 2.900 GB
 
 🤖 Assistente: ==========
 Sì, posso aiutarti a mettere il codice in un file. Ecco un esempio di come potresti strutturare il file:
-'''
+"""
 
-#**rete_neurale.py**
+# **rete_neurale.py**
 
 import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense, Dropout
-from tensorflow.keras.optimizers import Adam
 from tensorflow.keras.callbacks import EarlyStopping
+from tensorflow.keras.layers import Dense, Dropout
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.optimizers import Adam
 
 # Configura le dimensioni dell'input e delle uscite
 input_dim = 10
 output_dim = 1
 
 # Genera dati
-'''
+"""
 np.random.seed(0)
 X = np.random.rand(100, input_dim)
 y = np.random.rand(100, output_dim)
-'''
+"""
 
 # Relazione lineare con rumore
 np.random.seed(42)
@@ -182,9 +182,11 @@ X = np.random.rand(100, input_dim)
 # Esempio: y dipende linearmente da alcune feature di X + rumore
 y = 3.5 * X[:, 0:1] - 2.0 * X[:, 3:4] + np.random.normal(0, 0.1, size=(100, 1))
 
+
 def validate_data(X, y):
     # Eventuali controlli sui dati possono essere inseriti qui
     return X, y
+
 
 X, y = validate_data(X, y)
 
@@ -196,25 +198,34 @@ X_scaled = scaler_X.fit_transform(X)
 y_scaled = scaler_y.fit_transform(y)
 
 # Dividi i dati in set di training e testing
-X_train, X_test, y_train, y_test = train_test_split(X_scaled, y_scaled, test_size=0.2, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(
+    X_scaled, y_scaled, test_size=0.2, random_state=42
+)
 
 # Crea il modello di rete neurale
 model = Sequential()
-model.add(Dense(64, activation='relu', input_shape=(input_dim,)))
+model.add(Dense(64, activation="relu", input_shape=(input_dim,)))
 model.add(Dropout(0.2))
-model.add(Dense(32, activation='relu'))
+model.add(Dense(32, activation="relu"))
 model.add(Dropout(0.2))
-model.add(Dense(output_dim, activation='linear'))
+model.add(Dense(output_dim, activation="linear"))
 
 # Compila il modello di rete neurale (nota: in Keras recenti l'argomento si chiama 'learning_rate' invece di 'lr')
-model.compile(loss='mean_squared_error', optimizer=Adam(learning_rate=0.001))
+model.compile(loss="mean_squared_error", optimizer=Adam(learning_rate=0.001))
 
 # Imposta le opzioni di training
-early_stopping = EarlyStopping(monitor='loss', patience=10, min_delta=0.001)
-model.fit(X_train, y_train, epochs=100, batch_size=32, validation_data=(X_test, y_test), callbacks=[early_stopping])
+early_stopping = EarlyStopping(monitor="loss", patience=10, min_delta=0.001)
+model.fit(
+    X_train,
+    y_train,
+    epochs=100,
+    batch_size=32,
+    validation_data=(X_test, y_test),
+    callbacks=[early_stopping],
+)
 
 # Stampa la loss globale
-print("Loss globale:", model.history.history['loss'][-1])
+print("Loss globale:", model.history.history["loss"][-1])
 
 # Stampa la loss dei test
 print("Loss dei test:", model.evaluate(X_test, y_test))
@@ -226,7 +237,7 @@ predictions = model.predict(X_test)
 print(predictions[:10])
 
 print()
-'''
+"""
 Questo codice crea un modello di rete neurale con le dimensioni dell'input
 e delle uscite configurate come prima, genera
 
@@ -279,4 +290,4 @@ Inoltre, il training si è fermato in anticipo (intorno all'epoca 59)
 grazie all'EarlyStopping,
 segno che il modello ha raggiunto rapidamente la convergenza ottimale
 senza sprecare epoche o rischiare overfitting eccessivo.
-'''
+"""

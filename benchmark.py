@@ -1,4 +1,4 @@
-'''
+"""
 Script di Benchmark: CPU vs MPS
 -------------------------------
 Un benchmark accurato tra CPU e MPS (GPU) su Apple Silicon richiede di prestare attenzione
@@ -53,19 +53,18 @@ e non supporta il reset manuale delle statistiche di picco tramite quella specif
 Per risolverlo, basta rimuovere le righe relative a torch.mps.reset_peak_memory_stats()
 e calcolare il consumo direttamente tramite torch.mps.current_allocated_memory()
 o tracciando il valore corrente durante il ciclo.
-'''
-
-
-
+"""
 
 print()
 import time
+
 import torch
-import torch.nn as nn
+from torch import nn
+
 
 class BenchmarkModel(nn.Module):
     def __init__(self, input_dim=2048, hidden_dim=4096, output_dim=1000):
-        super(BenchmarkModel, self).__init__()
+        super().__init__()
         self.layers = nn.Sequential(
             nn.Linear(input_dim, hidden_dim),
             nn.GELU(),
@@ -73,24 +72,27 @@ class BenchmarkModel(nn.Module):
             nn.GELU(),
             nn.Linear(hidden_dim, hidden_dim),
             nn.GELU(),
-            nn.Linear(hidden_dim, output_dim)
+            nn.Linear(hidden_dim, output_dim),
         )
-        
+
     def forward(self, x):
         return self.layers(x)
 
-def benchmark_device(device_str, batch_size=256, input_dim=2048, iterations=50, warmup=10):
+
+def benchmark_device(
+    device_str, batch_size=256, input_dim=2048, iterations=50, warmup=10
+):
     print(f"\n--- Avvio Benchmark su: {device_str.upper()} ---")
     device = torch.device(device_str)
-    
+
     if device_str == "mps":
         torch.mps.empty_cache()
-    
+
     model = BenchmarkModel(input_dim=input_dim).to(device)
     model.eval()
-    
+
     x = torch.randn(batch_size, input_dim, device=device)
-    
+
     # 1. Fase di Warm-up
     print(f"Esecuzione di {warmup} iterazioni di warm-up...")
     with torch.no_grad():
@@ -104,7 +106,7 @@ def benchmark_device(device_str, batch_size=256, input_dim=2048, iterations=50, 
     # 2. Fase di Misurazione effettiva
     print(f"Misurazione in corso su {iterations} iterazioni...")
     start_time = time.perf_counter()
-    
+
     max_mem_observed = 0.0
     with torch.no_grad():
         for _ in range(iterations):
@@ -113,22 +115,22 @@ def benchmark_device(device_str, batch_size=256, input_dim=2048, iterations=50, 
                 torch.mps.synchronize()
                 # Monitoraggio della memoria corrente allocata ad ogni iterazione
                 current_mem = torch.mps.current_allocated_memory() / (1024 * 1024)
-                if current_mem > max_mem_observed:
-                    max_mem_observed = current_mem
+                max_mem_observed = max(max_mem_observed, current_mem)
             elif device_str == "cuda":
                 torch.cuda.synchronize()
-                
+
     end_time = time.perf_counter()
-    
+
     total_time = end_time - start_time
     avg_time_ms = (total_time / iterations) * 1000
-    
+
     print(f"Tempo totale: {total_time:.4f} s")
     print(f"Tempo medio per batch: {avg_time_ms:.2f} ms")
     if device_str == "mps":
         print(f"Memoria unificata massima osservata: {max_mem_observed:.2f} MB")
-    
+
     return avg_time_ms, max_mem_observed
+
 
 def main():
     if not torch.backends.mps.is_available():
@@ -136,19 +138,22 @@ def main():
         return
 
     print("Disponibilità MPS confermata. Preparazione benchmark...")
-    
+
     cpu_time, _ = benchmark_device("cpu", batch_size=256, input_dim=2048, iterations=50)
-    mps_time, mps_peak_mem = benchmark_device("mps", batch_size=256, input_dim=2048, iterations=50)
-    
+    mps_time, mps_peak_mem = benchmark_device(
+        "mps", batch_size=256, input_dim=2048, iterations=50
+    )
+
     speedup = cpu_time / mps_time
-    print("\n" + "="*50)
-    print(f"📊 RISULTATO FINALE DEL BENCHMARK & MEMORIA")
-    print(f"="*50)
+    print("\n" + "=" * 50)
+    print("📊 RISULTATO FINALE DEL BENCHMARK & MEMORIA")
+    print("=" * 50)
     print(f"Tempo CPU medio        : {cpu_time:.2f} ms")
     print(f"Tempo MPS medio        : {mps_time:.2f} ms")
     print(f"Memoria Max MPS        : {mps_peak_mem:.2f} MB")
     print(f"🚀 Speedup di MPS vs CPU: {speedup:.2f}x")
-    print(f"="*50)
+    print("=" * 50)
+
 
 if __name__ == "__main__":
     main()

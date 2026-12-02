@@ -1,4 +1,4 @@
-'''
+"""
 Configurare i parametri di campionamento e generazione del testo (temperature, repetition_penalty) utilizzando mlx-lm
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -46,12 +46,12 @@ per controllare la distribuzione di probabilità dei token predetti:
 ---------------------------------------
 Ecco come configurare questi parametri all'interno di uno script Python
 quando si utilizza la funzione generate:
-'''
+"""
 
 print()
 
-from mlx_lm import load, generate
-from mlx_lm.sample_utils import make_sampler, make_logits_processors
+from mlx_lm import generate, load
+from mlx_lm.sample_utils import make_logits_processors, make_sampler
 
 # 1. Caricamento del modello e del tokenizer
 model_path = "mlx-community/Llama-3.2-1B-Instruct-4bit"
@@ -70,22 +70,20 @@ logits_processors = make_logits_processors(repetition_penalty=1.1)
 # 3. Esecuzione della generazione con parametri personalizzati
 print("Generazione in corso con parametri personalizzati...\n")
 response = generate(
-    model, 
-    tokenizer, 
-    prompt=formatted_prompt, 
-    max_tokens=300,             # Lunghezza massima della risposta
-    sampler=sampler,            # Oggetto sampler per temperatura e top_p
-    logits_processors=logits_processors, # Gestione della penalità di ripetizione
-    verbose=True                # Stampa in tempo reale i token e le statistiche di velocità
-)   
-
+    model,
+    tokenizer,
+    prompt=formatted_prompt,
+    max_tokens=300,  # Lunghezza massima della risposta
+    sampler=sampler,  # Oggetto sampler per temperatura e top_p
+    logits_processors=logits_processors,  # Gestione della penalità di ripetizione
+    verbose=True,  # Stampa in tempo reale i token e le statistiche di velocità
+)
 
 
 print()
 
 
-
-'''
+"""
 3. Configurazione tramite CLI (Riga di Comando)
 -----------------------------------------------
 
@@ -100,4 +98,4 @@ mlx_lm.generate \
   --top-p 0.9 \
   --repetition-penalty 1.15 \
   --max-tokens 250
-'''
+"""

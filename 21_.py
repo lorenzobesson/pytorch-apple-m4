@@ -1,4 +1,4 @@
-'''
+"""
 Monitoraggio e benchmark le prestazioni di generazione in tokens/s utilizzando mlx-lm
 =====================================================================================
 
@@ -35,10 +35,11 @@ Cosa restituisce l'output:
 ------------------------------------------------------------
 Se stai eseguendo l'inferenza all'interno di uno script Python personalizzato usando la funzione 'generate',
 puoi attivare il parametro verbose=True per stampare in automatico le statistiche dettagliate al termine della generazione:
-'''
+"""
+
 print()
 
-from mlx_lm import load, generate
+from mlx_lm import generate, load
 
 # 1. Caricamento del modello e del tokenizer
 model, tokenizer = load("mlx-community/Llama-3.2-1B-Instruct-4bit")
@@ -49,30 +50,30 @@ formatted_prompt = f"<|start_header_id|>user<|end_header_id|>\n\n{prompt}<|eot_i
 
 # 3. Generazione con verbosità attiva per le metriche
 response = generate(
-    model, 
-    tokenizer, 
-    prompt=formatted_prompt, 
+    model,
+    tokenizer,
+    prompt=formatted_prompt,
     max_tokens=150,
-    verbose=True  # Stampa token generati e metriche finali di velocità (tok/s)
+    verbose=True,  # Stampa token generati e metriche finali di velocità (tok/s)
 )
 
 
 print()
 
 
-
-'''
+"""
 3. Misurazione Programmatica in Python (Custom Benchmark)
 ---------------------------------------------------------
 
 Se desideri estrarre le metriche in modo programmatico per salvarle in un log o analizzarle,
 puoi calcolare il tempo trascorso e il numero di token generati utilizzando il tokenizer:
-'''
+"""
 
 print()
 
 import time
-from mlx_lm import load, generate
+
+from mlx_lm import generate, load
 
 model, tokenizer = load("mlx-community/Llama-3.2-1B-Instruct-4bit")
 

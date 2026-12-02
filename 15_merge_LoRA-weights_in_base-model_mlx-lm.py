@@ -1,4 +1,4 @@
-'''
+"""
 Come eseguire il merge dei pesi LoRA nel modello base utilizzando mlx-lm
 ------------------------------------------------------------------------
 
@@ -21,4 +21,4 @@ Cosa succede internamente:
 - calcola la somma algebrica dei pesi (W_final = W_base + (B * A))
 - salva un unico modello unificato e pulito,
   pronto per essere caricato ed eseguito istantaneamente.
-'''
+"""

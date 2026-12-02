@@ -1,4 +1,4 @@
-'''
+"""
 Script Python: Addestramento su MPS con PyTorch
 
 Ecco uno script Python completo e pronto all'uso
@@ -6,20 +6,22 @@ che definisce un Multilayer Perceptron (MLP),
 sposta sia il modello che i tensori sul dispositivo MPS (Metal Performance Shaders)
 per sfruttare la GPU integrata nei chip Apple Silicon (come l'M4),
 ed esegue un ciclo completo di addestramento su dati sintetici.
-'''
+"""
 
 print()
 
 
 import torch
-import torch.nn as nn
-import torch.optim as optim
+from torch import nn, optim
+
 
 def main():
     # 1. Verifica e configurazione esplicita del dispositivo MPS
     if torch.backends.mps.is_available():
         device = torch.device("mps")
-        print("✅ Dispositivo MPS rilevato: l'addestramento verrà eseguito sulla GPU Apple Silicon.")
+        print(
+            "✅ Dispositivo MPS rilevato: l'addestramento verrà eseguito sulla GPU Apple Silicon."
+        )
     else:
         device = torch.device("cpu")
         print("⚠️ MPS non disponibile. Fallback in corso sulla CPU.")
@@ -40,7 +42,7 @@ def main():
     # 3. Definizione dell'architettura della Rete Neurale (MLP)
     class SimpleMLP(nn.Module):
         def __init__(self, input_dim):
-            super(SimpleMLP, self).__init__()
+            super().__init__()
             self.network = nn.Sequential(
                 nn.Linear(input_dim, 128),
                 nn.ReLU(),
@@ -48,9 +50,9 @@ def main():
                 nn.Linear(128, 64),
                 nn.ReLU(),
                 nn.Linear(64, 1),
-                nn.Sigmoid()
+                nn.Sigmoid(),
             )
-            
+
         def forward(self, x):
             return self.network(x)
 
@@ -73,7 +75,7 @@ def main():
         epoch_loss = 0.0
 
         for i in range(0, n_samples, batch_size):
-            indices = permutation[i:i + batch_size]
+            indices = permutation[i : i + batch_size]
             batch_x, batch_y = X[indices], y[indices]
 
             # Forward pass
@@ -98,20 +100,20 @@ def main():
                 val_loss = criterion(val_preds, y_val).item()
                 # Calcolo accuratezza
                 val_acc = ((val_preds >= 0.5) == y_val).float().mean().item() * 100
-            
-            print(f"Epoca [{epoch+1:02d}/{epochs}] | Train Loss: {train_loss:.4f} | Val Loss: {val_loss:.4f} | Val Acc: {val_acc:.2f}%")
+
+            print(
+                f"Epoca [{epoch + 1:02d}/{epochs}] | Train Loss: {train_loss:.4f} | Val Loss: {val_loss:.4f} | Val Acc: {val_acc:.2f}%"
+            )
 
     print("\n🎉 Addestramento completato con successo tramite accelerazione MPS!")
-
-
 
 
 if __name__ == "__main__":
     main()
     print()
-    
-    
-'''
+
+
+"""
 Punti Chiave dello Script:
 
 1. torch.device("mps"):
@@ -125,4 +127,4 @@ evita costosi trasferimenti iniziali da CPU a GPU.
 3. Spostamento del Modello:
 .to(device) assicura che tutti i pesi e i bias della rete neurale
 risiedano nella memoria unificata accessibile dai core grafici e di calcolo.
-'''
+"""

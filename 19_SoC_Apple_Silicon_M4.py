@@ -1,4 +1,4 @@
-'''
+"""
 Approfondimento: Sinergia tra Architettura M4 e Sottosistema di Memoria
 -----------------------------------------------------------------------
 
@@ -18,4 +18,4 @@ vengono distribuiti dinamicamente tra i core ad alte prestazioni
 garantendo consumi energetici ridotti anche sotto carichi gravosi di inferenza e fine-tuning.
 
 Vedi immagine nell'altro file
-'''
+"""

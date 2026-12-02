@@ -1,4 +1,4 @@
-'''
+"""
 Come lo Stack sfrutta AMX e GPU sull'M4 Per PyTorch (MPS)
 --------------------------------------------------------
 I carichi di lavoro pesanti di deep learning (come il training di reti convoluzionali o transformer)
@@ -15,7 +15,7 @@ il che significa che i dati non devono essere copiati continuamente
 tra la RAM di sistema e la VRAM della GPU.
 Inoltre, MLX schedula dinamicamente le operazioni tra CPU (sfruttando l'AMX e le istruzioni vettoriali ARMv9)
 e GPU a seconda di quale unità offra la latenza minore per quella specifica operazione.
-'''
+"""
 
 print()
 
@@ -53,5 +53,3 @@ mx.eval(c)
 print("Matrice calcolata con successo tramite MLX. Shape:", c.shape)
 
 print()
-
-

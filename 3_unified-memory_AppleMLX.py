@@ -1,4 +1,4 @@
-'''
+"""
 Ottimizzazione avanzata e sull'ecosistema di calcolo su Apple Silicon (M4).
 ===========================================================================
 Come ottimizzare l'uso della memoria unificata tramite l'architettura nativa di Apple MLX
@@ -12,13 +12,14 @@ Quando lavori con MLX su sequenze o grandi dataset,
 sfrutta sempre i generatori di iterazione e chiama "mx.eval()"
 solo alla fine dei blocchi logici principali o dei batch di aggiornamento
 per consentire al motore di ottimizzare la fusione dei kernel hardware.
-'''
+"""
 
 print()
 
 import mlx.core as mx
-import mlx.nn as nn
 import mlx.optimizers as optim
+from mlx import nn
+
 
 # 1. Definizione di un modello semplice in MLX
 class MLXModel(nn.Module):
@@ -26,11 +27,12 @@ class MLXModel(nn.Module):
         super().__init__()
         self.linear1 = nn.Linear(input_dim, hidden_dim)
         self.linear2 = nn.Linear(hidden_dim, output_dim)
-        
+
     def __call__(self, x):
         # In MLX si usa __call__ anziché forward
-        x = mx.maximum(self.linear1(x), 0.0) # ReLU
+        x = mx.maximum(self.linear1(x), 0.0)  # ReLU
         return self.linear2(x)
+
 
 # Inizializzazione
 input_dim, hidden_dim, output_dim = 2048, 4096, 1000
@@ -40,10 +42,12 @@ model = MLXModel(input_dim, hidden_dim, output_dim)
 inputs = mx.random.normal((64, input_dim))
 targets = mx.random.randint(0, output_dim, (64,))
 
+
 def loss_fn(model, x, y):
     logits = model(x)
     # Calcolo della loss cross-entropy
     return mx.mean(nn.losses.cross_entropy(logits, y))
+
 
 # 2. Ottimizzazione tramite gradiente e valutazione pigra (Lazy Evaluation)
 loss_and_grad_fn = nn.value_and_grad(model, loss_fn)

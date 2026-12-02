@@ -1,4 +1,4 @@
-'''
+"""
 Come variano le prestazioni in token/s e l'occupazione della memoria unificata
 testando modelli da 1B, 3B e 8B su un Mac con 16GB di RAM.
 -------------------------------------------------------------------------------
@@ -30,4 +30,4 @@ che causerebbe crolli drastici delle prestazioni (throttling e stuttering).
     - I modelli da 8B scendono a circa 20-35 tok/s, una velocità comunque fluida,
       paragonabile o superiore a quella dei servizi cloud commerciali,
       ma con il vantaggio di operare offline e con totale privacy.
-'''
+"""
